@@ -1,0 +1,9 @@
+aligram_server
+aligram_server.exe
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+uploads/*
+!uploads/.gitkeep
+.DS_Store

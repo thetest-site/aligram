@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aligram</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-box">
+    <div class="auth-card">
+      <h1 class="wordmark">aligram</h1>
+      <p class="auth-tagline">Share your moments. Frame by frame.</p>
+
+      <form id="loginForm" class="auth-form">
+        <input type="text" id="loginUsername" placeholder="Username" autocomplete="username" required>
+        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit" class="btn-primary">Log in</button>
+        <p class="auth-error" id="loginError"></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <input type="text" id="registerFullName" placeholder="Full name" required>
+        <input type="text" id="registerUsername" placeholder="Username" autocomplete="username" required>
+        <input type="password" id="registerPassword" placeholder="Password (min 4 chars)" autocomplete="new-password" required>
+        <button type="submit" class="btn-primary">Sign up</button>
+        <p class="auth-error" id="registerError"></p>
+      </form>
+    </div>
+
+    <div class="auth-switch-card">
+      <p id="toRegisterText">Don't have an account? <a href="#" id="showRegister">Sign up</a></p>
+      <p id="toLoginText" class="hidden">Have an account? <a href="#" id="showLogin">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="appScreen" class="app-screen hidden">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#/" class="wordmark small">aligram</a>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search">
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+      <nav class="topnav">
+        <button class="icon-btn" id="navHome" title="Home">⌂</button>
+        <button class="icon-btn" id="navNew" title="New post">⊕</button>
+        <button class="icon-btn" id="navProfile" title="Profile">
+          <img id="navAvatar" class="nav-avatar" src="/img/default-avatar.svg" alt="">
+        </button>
+        <button class="icon-btn" id="navLogout" title="Log out">⏻</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-area">
+    <!-- FEED VIEW -->
+    <section id="feedView" class="view">
+      <div class="feed-col">
+        <div id="feedList" class="feed-list"></div>
+        <p id="feedEmpty" class="empty-msg hidden">No posts yet. Be the first to share something on aligram.</p>
+      </div>
+      <aside class="side-col">
+        <div class="mini-profile" id="miniProfile"></div>
+        <p class="suggestions-title">Suggestions</p>
+        <div id="suggestionsList"></div>
+      </aside>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="profileView" class="view hidden">
+      <div class="profile-header">
+        <img id="profileAvatar" class="profile-avatar" src="/img/default-avatar.svg" alt="">
+        <div class="profile-info">
+          <div class="profile-top-row">
+            <h2 id="profileUsername"></h2>
+            <button id="followBtn" class="btn-secondary hidden"></button>
+            <button id="editProfileBtn" class="btn-secondary hidden">Edit profile</button>
+          </div>
+          <div class="profile-stats">
+            <span><strong id="statPosts">0</strong> posts</span>
+            <span><strong id="statFollowers">0</strong> followers</span>
+            <span><strong id="statFollowing">0</strong> following</span>
+          </div>
+          <div class="profile-bio">
+            <strong id="profileFullName"></strong>
+            <p id="profileBio"></p>
+          </div>
+        </div>
+      </div>
+      <div class="grid-divider"></div>
+      <div id="profileGrid" class="post-grid"></div>
+      <p id="profileEmpty" class="empty-msg hidden">No posts yet.</p>
+    </section>
+  </main>
+</div>
+
+<!-- ============ NEW POST MODAL ============ -->
+<div id="newPostModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <span>Create new post</span>
+      <button class="modal-close" id="closeNewPost">&times;</button>
+    </div>
+    <form id="newPostForm" class="new-post-form">
+      <div class="upload-drop" id="uploadDrop">
+        <input type="file" id="postImageInput" accept="image/*" required>
+        <div id="uploadPlaceholder" class="upload-placeholder">
+          <div class="shutter-icon"></div>
+          <p>Drag a photo here, or click to select</p>
+        </div>
+        <img id="uploadPreview" class="upload-preview hidden">
+      </div>
+      <textarea id="postCaption" placeholder="Write a caption..." maxlength="500"></textarea>
+      <button type="submit" class="btn-primary" id="submitPostBtn">Share</button>
+      <p class="auth-error" id="newPostError"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ EDIT PROFILE MODAL ============ -->
+<div id="editProfileModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <span>Edit profile</span>
+      <button class="modal-close" id="closeEditProfile">&times;</button>
+    </div>
+    <form id="editProfileForm" class="new-post-form">
+      <label class="avatar-upload-label">
+        <img id="editAvatarPreview" class="profile-avatar small" src="/img/default-avatar.svg">
+        <input type="file" id="avatarInput" accept="image/*" class="hidden">
+        <span>Change photo</span>
+      </label>
+      <input type="text" id="editFullName" placeholder="Full name">
+      <textarea id="editBio" placeholder="Bio" maxlength="150"></textarea>
+      <button type="submit" class="btn-primary">Save changes</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ COMMENTS MODAL ============ -->
+<div id="commentsModal" class="modal-overlay hidden">
+  <div class="modal comments-modal">
+    <div class="modal-header">
+      <span>Post</span>
+      <button class="modal-close" id="closeComments">&times;</button>
+    </div>
+    <img id="detailImage" class="detail-image" src="">
+    <div class="post-actions" style="padding:8px 16px 0;">
+      <button class="action-btn" id="detailLikeBtn" title="Like">♡</button>
+    </div>
+    <div class="post-likes" id="detailLikes" style="padding:0 16px;"></div>
+    <div class="post-caption" id="detailCaption" style="padding:4px 16px 10px;"></div>
+    <div id="commentsList" class="comments-list"></div>
+    <form id="commentForm" class="comment-form">
+      <input type="text" id="commentInput" placeholder="Add a comment..." maxlength="300" required>
+      <button type="submit">Post</button>
+    </form>
+  </div>
+</div>
+
+<template id="postCardTemplate">
+  <article class="post-card" data-post-id="">
+    <header class="post-card-header">
+      <img class="post-avatar avatar-ring" src="">
+      <span class="post-username"></span>
+      <span class="post-time"></span>
+    </header>
+    <div class="post-image-wrap">
+      <img class="post-image" src="">
+    </div>
+    <div class="post-actions">
+      <button class="action-btn like-btn" title="Like">♡</button>
+      <button class="action-btn comment-btn" title="Comment">💬</button>
+      <button class="action-btn delete-btn hidden" title="Delete">🗑</button>
+    </div>
+    <div class="post-likes"><strong class="like-count"></strong> likes</div>
+    <div class="post-caption"><strong class="caption-username"></strong> <span class="caption-text"></span></div>
+    <button class="view-comments-btn"></button>
+  </article>
+</template>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
